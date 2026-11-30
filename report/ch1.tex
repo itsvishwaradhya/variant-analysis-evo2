@@ -53,14 +53,30 @@ To develop and verify an end-to-end, AI-based web application that deploys the E
 \sectend{1.3}
 
 \sect{1.4}{SCOPE OF THE PROJECT}
-The scope of this project covers the complete design, implementation, deployment and verification of a full-stack genetic variant analysis platform. In the dataset view, the scope includes consuming reference sequences and gene coordinates from the UCSC Genome Browser, gene and variant records from NCBI and ClinVar, and the supplementary workbook of the \textit{BRCA1} saturation genome editing study. In the model view, it includes serving Evo~2-7B for zero-shot scoring of substitutions, deletions, insertions and deletion--insertions, with a decision threshold calibrated on \textit{BRCA1} substitutions. In the verification view, it includes the recomputation of the calibration data composition, the evaluation of five established predictors on the same rows, the check of the context window and assembly handling, and a generated suite of 55 request cases executed against both validation layers.
+The scope tells the reader what this project covers and where it stops. In one sentence: the project builds a web application that lets a user look up a gene, enter a mutation and receive a prediction from the Evo~2 model, and it then checks how reliable that application is. The work is described below in four parts, followed by what is deliberately left out.
 
-In the application view, the scope includes a responsive web interface with authentication, assembly selection, chromosome browsing, gene search, sequence display, a known-variant table, a variant entry form and a comparison view. The boundary of the project is deliberately drawn around the software layer. Retraining or fine-tuning Evo~2, wet-laboratory validation, clinical diagnosis and reporting, calibration for genes other than \textit{BRCA1}, and the measurement of latency and throughput on production traffic fall outside the scope, and are listed as future work.
+\textbf{What the project covers}
+\begin{itemize}
+\item \textbf{In the dataset view:} the project uses only public data. It reads reference DNA sequences and gene positions from the UCSC Genome Browser, gene and variant records from NCBI and ClinVar, and the \textit{BRCA1} experiment data of Findlay \textit{et al.} (the saturation genome editing workbook), which is used to set the decision threshold.
+\item \textbf{In the model view:} the project runs the Evo~2-7B model on a cloud GPU and uses it to score four kinds of mutation: a single changed base (substitution), a removed stretch of bases (deletion), an added stretch (insertion) and a replaced stretch (deletion--insertion). The score is turned into the label ``likely pathogenic'' or ``likely benign'' with a threshold that was set on \textit{BRCA1} substitutions.
+\item \textbf{In the verification view:} the project does not only build the tool but also tests it. It recomputes the make-up of the calibration data, compares the model with five established predictors on the same variants, checks that the sequence window and the genome assembly used at calibration are the ones used in the service, and runs 55 test requests against the two validation layers of the service.
+\item \textbf{In the application view:} the project provides a website where a user can sign in, choose a genome assembly, browse chromosomes or search for a gene, read its sequence, see the known ClinVar variants, enter a mutation and compare the model's prediction with the ClinVar classification.
+\end{itemize}
+
+\textbf{What the project does not cover} (it is listed as future work in Chapter 7)
+\begin{itemize}
+\item training or fine-tuning the Evo~2 model itself;
+\item laboratory experiments to confirm a prediction;
+\item clinical diagnosis or medical reporting, because the output is computational evidence for study and research only;
+\item calibration for genes other than \textit{BRCA1};
+\item measuring the response time and capacity of the service under real traffic.
+\end{itemize}
+The boundary is drawn on purpose around the software layer, that is, how the model is delivered and how correctly the pipeline around it works.
 \sectend{1.4}
 
-\sect{1.5}{SYNOPSIS}
+\sect{1.5}{SUMMARY}
 \vspace{4pt}
 Evo2Serve is a web application that makes a state-of-the-art genomic language model usable from a browser for analysing genetic mutations and their likely disease impact. Interpreting a variant by hand is slow, and the best computational models are locked inside research notebooks. This project closes that gap by combining public genome and ClinVar data, a serverless H100 GPU running Evo~2-7B, token-based authentication and a calibrated decision rule into one platform that returns a label, a confidence value and a provisional flag within seconds.
 
-Because a prediction is only as good as the coordinate and the sequence it is computed on, the project also verifies the pipeline it builds. It measures the calibration data, evaluates reference predictors on the same rows, checks the context window and the genome assembly, and tests the request validators, and it reports eight concrete improvements. The platform is intended for education and research triage and is explicit that its output is supporting computational evidence, not a diagnosis. The following chapters review the related literature, specify the requirements, describe the design and implementation, and report the results.
+Because a prediction is only as good as the coordinate and the sequence it is computed on, the project also verifies the pipeline it builds. It measures the calibration data, evaluates reference predictors on the same rows, checks the context window and the genome assembly, and tests the request validators, and it reports eight concrete improvements, of which it repairs the request-validation defects and re-checks them. The platform is intended for education and research triage and is explicit that its output is supporting computational evidence, not a diagnosis. The following chapters review the related literature, specify the requirements, describe the design and implementation, and report the results.
 \sectend{1.5}

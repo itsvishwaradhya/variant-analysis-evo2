@@ -1,10 +1,11 @@
 import os
+import re
 import sys
 
 import modal
 
 from fastapi import Header, HTTPException, Request
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from typing import Literal, Optional
 
 
@@ -28,6 +29,10 @@ def verify_jwt_token(authorization: str | None) -> dict:
 MAX_DELETION_LENGTH = 500
 MAX_INSERTION_LENGTH = 500
 
+# Genome (assembly) and chromosome names go into the UCSC request URL, so only
+# a short, plain set of characters is accepted (hg38, chr17, chrUn_gl000220).
+SAFE_NAME = re.compile(r"[A-Za-z0-9._-]{1,64}")
+
 # Pathogenicity thresholds below were calibrated on BRCA1 SNVs
 # (run_brca1_analysis). They are reused provisionally for indels until an
 # indel-specific calibration exists; responses flag provisional=True.
@@ -50,6 +55,9 @@ VARIANT_THRESHOLDS = {
 def _validate_inserted_sequence(value, field_name="inserted_sequence"):
     if value is None:
         raise ValueError(f"{field_name} is required")
+    if len(str(value)) > MAX_INSERTION_LENGTH:
+        raise ValueError(
+            f"{field_name} must be at most {MAX_INSERTION_LENGTH} characters")
     seq = str(value).upper().replace(" ", "").replace("\n", "")
     if not seq:
         raise ValueError(f"{field_name} must not be empty")
@@ -62,7 +70,7 @@ def _validate_inserted_sequence(value, field_name="inserted_sequence"):
 
 
 class VariantRequest(BaseModel):
-    variant_position: int
+    variant_position: int = Field(gt=0)
     variant_type: Literal["snv", "deletion", "insertion", "delins"] = "snv"
     alternative: Optional[str] = None
     deletion_length: Optional[int] = None
@@ -70,12 +78,20 @@ class VariantRequest(BaseModel):
     genome: str
     chromosome: str
 
+    @field_validator("genome", "chromosome")
+    @classmethod
+    def validate_name(cls, value):
+        if not SAFE_NAME.fullmatch(value):
+            raise ValueError(
+                "must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'")
+        return value
+
     @model_validator(mode="after")
     def validate_variant(self):
         if self.variant_type == "snv":
             if self.alternative is None:
                 raise ValueError("alternative is required for SNV")
-            alt = self.alternative.upper()
+            alt = self.alternative.strip().upper()
             if alt not in ("A", "T", "C", "G"):
                 raise ValueError("SNV alternative must be one of A, T, C, G")
             self.alternative = alt
