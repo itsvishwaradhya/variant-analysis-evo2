@@ -1,126 +1,126 @@
 \vspace{6pt}
-\par\noindent\label{tab:cmp55}Table 6.2: Comparison Table of the Two Request Validators on the 55 Test Cases\par\nopagebreak\vspace{4pt}
+\par\noindent\label{tab:cmp55}Table 6.2: Comparison Table of the Two Request Validators on the 55 Test Cases, Before and After the Repair\par\nopagebreak\vspace{4pt}
 {\fontsize{9.5}{11.5}\selectfont\renewcommand{\baselinestretch}{1}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
 \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
-\begin{longtable}{|p{16pt}|p{176pt}|p{40pt}|p{50pt}|p{44pt}|p{82pt}|}
+\begin{longtable}{|p{15pt}|p{140pt}|p{36pt}|p{47pt}|p{40pt}|p{76pt}|p{42pt}|}
 \hline
-\textbf{No.} & \textbf{Test case} & \textbf{Expected} & \textbf{Pydantic (GPU tier)} & \textbf{Zod (web tier)} & \textbf{Outcome} \\
+\textbf{No.} & \textbf{Test case} & \textbf{Expected} & \textbf{Pydantic (before)} & \textbf{Zod (before)} & \textbf{Outcome before repair} & \textbf{After repair} \\
 \hline
 \endfirsthead
 \hline
-\textbf{No.} & \textbf{Test case} & \textbf{Expected} & \textbf{Pydantic (GPU tier)} & \textbf{Zod (web tier)} & \textbf{Outcome} \\
+\textbf{No.} & \textbf{Test case} & \textbf{Expected} & \textbf{Pydantic (before)} & \textbf{Zod (before)} & \textbf{Outcome before repair} & \textbf{After repair} \\
 \hline
 \endhead
-1 & snv/uppercase A & accept & accept & accept & Both correct \\
+1 & snv/uppercase A & accept & accept & accept & Both correct & Correct \\
 \hline
-2 & snv/uppercase T & accept & accept & accept & Both correct \\
+2 & snv/uppercase T & accept & accept & accept & Both correct & Correct \\
 \hline
-3 & snv/uppercase C & accept & accept & accept & Both correct \\
+3 & snv/uppercase C & accept & accept & accept & Both correct & Correct \\
 \hline
-4 & snv/uppercase G & accept & accept & accept & Both correct \\
+4 & snv/uppercase G & accept & accept & accept & Both correct & Correct \\
 \hline
-5 & snv/lowercase g & accept & accept & \textbf{reject} & \textbf{Zod wrong} \\
+5 & snv/lowercase g & accept & accept & \textbf{reject} & \textbf{Zod wrong} & \textbf{Fixed} \\
 \hline
-6 & snv/alternative with whitespace & accept & \textbf{reject} & \textbf{reject} & \textbf{Both wrong} \\
+6 & snv/alternative with whitespace & accept & \textbf{reject} & \textbf{reject} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-7 & snv/alternative N & reject & reject & reject & Both correct \\
+7 & snv/alternative N & reject & reject & reject & Both correct & Correct \\
 \hline
-8 & snv/alternative empty & reject & reject & reject & Both correct \\
+8 & snv/alternative empty & reject & reject & reject & Both correct & Correct \\
 \hline
-9 & snv/alternative two bases & reject & reject & reject & Both correct \\
+9 & snv/alternative two bases & reject & reject & reject & Both correct & Correct \\
 \hline
-10 & snv/alternative missing & reject & reject & reject & Both correct \\
+10 & snv/alternative missing & reject & reject & reject & Both correct & Correct \\
 \hline
-11 & snv/with deletion\_length & reject & reject & reject & Both correct \\
+11 & snv/with deletion\_length & reject & reject & reject & Both correct & Correct \\
 \hline
-12 & snv/with inserted\_sequence & reject & reject & reject & Both correct \\
+12 & snv/with inserted\_sequence & reject & reject & reject & Both correct & Correct \\
 \hline
-13 & deletion/length 1 & accept & accept & accept & Both correct \\
+13 & deletion/length 1 & accept & accept & accept & Both correct & Correct \\
 \hline
-14 & deletion/length 500 & accept & accept & accept & Both correct \\
+14 & deletion/length 500 & accept & accept & accept & Both correct & Correct \\
 \hline
-15 & deletion/length 0 & reject & reject & reject & Both correct \\
+15 & deletion/length 0 & reject & reject & reject & Both correct & Correct \\
 \hline
-16 & deletion/length 501 & reject & reject & reject & Both correct \\
+16 & deletion/length 501 & reject & reject & reject & Both correct & Correct \\
 \hline
-17 & deletion/length negative & reject & reject & reject & Both correct \\
+17 & deletion/length negative & reject & reject & reject & Both correct & Correct \\
 \hline
-18 & deletion/length missing & reject & reject & reject & Both correct \\
+18 & deletion/length missing & reject & reject & reject & Both correct & Correct \\
 \hline
-19 & deletion/with alternative & reject & reject & reject & Both correct \\
+19 & deletion/with alternative & reject & reject & reject & Both correct & Correct \\
 \hline
-20 & deletion/with alternative dash & accept & accept & accept & Both correct \\
+20 & deletion/with alternative dash & accept & accept & accept & Both correct & Correct \\
 \hline
-21 & deletion/with inserted\_sequence & reject & reject & reject & Both correct \\
+21 & deletion/with inserted\_sequence & reject & reject & reject & Both correct & Correct \\
 \hline
-22 & insertion/single base & accept & accept & accept & Both correct \\
+22 & insertion/single base & accept & accept & accept & Both correct & Correct \\
 \hline
-23 & insertion/lowercase & accept & accept & accept & Both correct \\
+23 & insertion/lowercase & accept & accept & accept & Both correct & Correct \\
 \hline
-24 & insertion/with spaces & accept & accept & accept & Both correct \\
+24 & insertion/with spaces & accept & accept & accept & Both correct & Correct \\
 \hline
-25 & insertion/whitespace only & reject & reject & reject & Both correct \\
+25 & insertion/whitespace only & reject & reject & reject & Both correct & Correct \\
 \hline
-26 & insertion/empty & reject & reject & reject & Both correct \\
+26 & insertion/empty & reject & reject & reject & Both correct & Correct \\
 \hline
-27 & insertion/contains N & reject & reject & reject & Both correct \\
+27 & insertion/contains N & reject & reject & reject & Both correct & Correct \\
 \hline
-28 & insertion/contains X & reject & reject & reject & Both correct \\
+28 & insertion/contains X & reject & reject & reject & Both correct & Correct \\
 \hline
-29 & insertion/500 bases & accept & accept & accept & Both correct \\
+29 & insertion/500 bases & accept & accept & accept & Both correct & Correct \\
 \hline
-30 & insertion/495 bases plus 5 spaces & accept & accept & accept & Both correct \\
+30 & insertion/495 bases plus 5 spaces & accept & accept & accept & Both correct & Correct \\
 \hline
-31 & insertion/501 raw characters & reject & reject & reject & Both correct \\
+31 & insertion/501 raw characters & reject & reject & reject & Both correct & Correct \\
 \hline
-32 & insertion/495 bases plus 6 spaces & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} \\
+32 & insertion/495 bases plus 6 spaces & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} & \textbf{Fixed} \\
 \hline
-33 & insertion/sequence missing & reject & reject & reject & Both correct \\
+33 & insertion/sequence missing & reject & reject & reject & Both correct & Correct \\
 \hline
-34 & insertion/with deletion\_length & reject & reject & reject & Both correct \\
+34 & insertion/with deletion\_length & reject & reject & reject & Both correct & Correct \\
 \hline
-35 & insertion/with alternative & reject & reject & reject & Both correct \\
+35 & insertion/with alternative & reject & reject & reject & Both correct & Correct \\
 \hline
-36 & delins/valid & accept & accept & accept & Both correct \\
+36 & delins/valid & accept & accept & accept & Both correct & Correct \\
 \hline
-37 & delins/length 500 & accept & accept & accept & Both correct \\
+37 & delins/length 500 & accept & accept & accept & Both correct & Correct \\
 \hline
-38 & delins/length 501 & reject & reject & reject & Both correct \\
+38 & delins/length 501 & reject & reject & reject & Both correct & Correct \\
 \hline
-39 & delins/length 0 & reject & reject & reject & Both correct \\
+39 & delins/length 0 & reject & reject & reject & Both correct & Correct \\
 \hline
-40 & delins/inserted\_sequence missing & reject & reject & reject & Both correct \\
+40 & delins/inserted\_sequence missing & reject & reject & reject & Both correct & Correct \\
 \hline
-41 & delins/deletion\_length missing & reject & reject & reject & Both correct \\
+41 & delins/deletion\_length missing & reject & reject & reject & Both correct & Correct \\
 \hline
-42 & delins/with alternative & reject & reject & reject & Both correct \\
+42 & delins/with alternative & reject & reject & reject & Both correct & Correct \\
 \hline
-43 & shared/default variant\_type is snv & accept & accept & accept & Both correct \\
+43 & shared/default variant\_type is snv & accept & accept & accept & Both correct & Correct \\
 \hline
-44 & shared/unknown variant\_type & reject & reject & reject & Both correct \\
+44 & shared/unknown variant\_type & reject & reject & reject & Both correct & Correct \\
 \hline
-45 & shared/position zero & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} \\
+45 & shared/position zero & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} & \textbf{Fixed} \\
 \hline
-46 & shared/position negative & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} \\
+46 & shared/position negative & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} & \textbf{Fixed} \\
 \hline
-47 & shared/position not an integer & reject & reject & reject & Both correct \\
+47 & shared/position not an integer & reject & reject & reject & Both correct & Correct \\
 \hline
-48 & shared/genome empty & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} \\
+48 & shared/genome empty & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} & \textbf{Fixed} \\
 \hline
-49 & shared/chromosome empty & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} \\
+49 & shared/chromosome empty & reject & \textbf{accept} & reject & \textbf{Pydantic wrong} & \textbf{Fixed} \\
 \hline
-50 & shared/genome with UCSC parameter separator & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+50 & shared/genome with UCSC parameter separator & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-51 & shared/chromosome with UCSC parameter separator & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+51 & shared/chromosome with UCSC parameter separator & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-52 & shared/genome with newline & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+52 & shared/genome with newline & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-53 & shared/chromosome with slash & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+53 & shared/chromosome with slash & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-54 & shared/genome with space & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+54 & shared/genome with space & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
-55 & shared/chromosome with space & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} \\
+55 & shared/chromosome with space & reject & \textbf{accept} & \textbf{accept} & \textbf{Both wrong} & \textbf{Fixed} \\
 \hline
 \end{longtable}}
 \vspace{2pt}
-\par\noindent The column ``Expected'' is the intended contract of the service. ``Accept'' means that the request should be passed on and ``reject'' that it should be refused. A verdict in bold differs from the expected one. Of the 55 cases, both layers are correct in 42, Pydantic alone is wrong in 5, Zod alone in 1 and both in 7.
+\par\noindent The column ``Expected'' is the intended contract of the service. ``Accept'' means that the request should be passed on and ``reject'' that it should be refused. A verdict in bold differs from the expected one. The columns ``Pydantic (before)'' and ``Zod (before)'' show the validators as they were audited; the column ``After repair'' states that the repaired validators give the expected verdict. Before the repair, both layers were correct in 42 of the 55 cases, Pydantic alone was wrong in 5, Zod alone in 1 and both in 7. After the repair, both layers give the expected verdict in all 55 cases.

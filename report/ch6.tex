@@ -273,16 +273,21 @@ gnomAD allele frequency & 500 & 0.530 & 0.506--0.553 & 0.960 / 0.100 \\
 \hh{6.1.12 Conformance of the Two Request Validators:}
 \begin{itemize}
 \item \textbf{Test Matrix:} A generated matrix of 55 request cases covers every discriminating field, both boundaries of every numeric constraint, the 500-base limit, whitespace handling and twelve malformed assembly and chromosome values. The expected verdict of each case comes from the request schema, not from either implementation.
-\item \textbf{Outcome:} The Pydantic model of the GPU tier conforms on 43 cases and the Zod schema of the web tier on 47; both conform on 42. The two layers disagree on 6 cases, in all of which the web tier rejects the request before it reaches the GPU.
-\item \textbf{Shared Defects:} Seven cases are handled wrongly by both layers. In six of them, assembly or chromosome values containing a semicolon, newline, slash or space are accepted although they should be rejected; the semicolon is the consequential one, because the backend places these values in a UCSC query string whose parameters are separated by semicolons. In the seventh, an alternate base with surrounding whitespace is rejected by both although the specification expects it to be accepted.
-\item \textbf{Full Comparison:} Table~6.2 lists every one of the 55 cases with its expected verdict and the verdict of each layer, and marks the verdicts that differ from the expected one.
+\item \textbf{Outcome before the Repair:} The Pydantic model of the GPU tier conformed on 43 cases and the Zod schema of the web tier on 47; both conformed on 42. The two layers disagreed on 6 cases, in all of which the web tier rejected the request before it reached the GPU.
+\item \textbf{Shared Defects:} Seven cases were handled wrongly by both layers. In six of them, assembly or chromosome values containing a semicolon, newline, slash or space were accepted although they should be rejected; the semicolon is the consequential one, because the backend places these values in a UCSC query string whose parameters are separated by semicolons. In the seventh, an alternate base with surrounding whitespace was rejected by both although the specification expects it to be accepted.
+\item \textbf{Repair:} Four changes were made, one rule in each layer where needed. The position must be at least 1 (GPU tier). The genome and the chromosome must be 1 to 64 characters from letters, digits, full stop, underscore and hyphen, which rejects empty values and every separator character (both tiers). The alternate base of a substitution is trimmed and converted to upper case before it is checked (both tiers), so that a lowercase or padded base is accepted. The length limit of an insertion is applied to the text as typed, before spaces are removed (GPU tier). All 1,334 chromosome names of five UCSC assemblies (hg38, hg19, mm39, mm10 and hs1) and all 239 UCSC genome identifiers still pass the new pattern.
+\item \textbf{Outcome after the Repair:} The same 55 cases were run again against the real Pydantic model and the real Zod schema. Both layers now give the expected verdict on all 55 cases and agree with each other on every case.
+\item \textbf{Full Comparison:} Table~6.2 lists every one of the 55 cases with its expected verdict, the verdict of each layer before the repair, and whether the case was repaired.
 \end{itemize}
-\resfig{6.12}{Conformance of the Two Request Validators}{%
+\resfig{6.12}{Conformance of the Two Request Validators before and after the Repair}{%
 \begin{tikzpicture}
-\begin{axis}[resax,ybar,bar width=26pt,ymin=0,ymax=50,ylabel={number of cases (of 55)},
+\begin{axis}[resax,ybar,bar width=20pt,ymin=0,ymax=62,ylabel={number of cases (of 55)},
   symbolic x coords={Both conform,Pydantic wrong\\Zod right,Zod wrong\\Pydantic right,Both wrong},xtick=data,
-  x tick label style={font=\footnotesize,align=center},nodes near coords,nodes near coords style={font=\small},enlarge x limits=0.18]
+  x tick label style={font=\footnotesize,align=center},nodes near coords,nodes near coords style={font=\small},enlarge x limits=0.18,
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,draw=none}]
 \addplot[fill=teal!60] coordinates {(Both conform,42) (Pydantic wrong\\Zod right,5) (Zod wrong\\Pydantic right,1) (Both wrong,7)};
+\addplot[fill=blue!35] coordinates {(Both conform,55) (Pydantic wrong\\Zod right,0) (Zod wrong\\Pydantic right,0) (Both wrong,0)};
+\legend{Before the repair,After the repair}
 \end{axis}
 \end{tikzpicture}}
 
@@ -365,9 +370,9 @@ Window contract & 500 of 500 windows differ by one 3$'$ base & Deployed 8,193 ba
 \hline
 Genome assembly & Lifted coordinate: 500 of 500 reference bases match; shipped example, same number: C instead of T & Constant offset of 1,847,983 bases, confirmed on 290 live ClinVar records. \\
 \hline
-Request validation, GPU tier (Pydantic) & 43 of 55 cases (78.2\%) & Accepts position zero, a negative position and empty genome or chromosome; accepts separator characters; rejects a whitespace-padded alternate base. \\
+Request validation, GPU tier (Pydantic) & Before the repair 43 of 55 cases (78.2\%); after the repair 55 of 55 & Before: accepted position zero, a negative position and empty genome or chromosome, accepted separator characters, rejected a whitespace-padded alternate base. Repaired. \\
 \hline
-Request validation, web tier (Zod) & 47 of 55 cases (85.5\%) & Rejects the position and empty-field cases; accepts separator characters in assembly and chromosome; rejects a lowercase alternate base the specification accepts. \\
+Request validation, web tier (Zod) & Before the repair 47 of 55 cases (85.5\%); after the repair 55 of 55 & Before: accepted separator characters in assembly and chromosome, rejected a lowercase alternate base the specification accepts. Repaired. \\
 \hline
 Scoring contract (stand-in scorer) & Lengths 8,193 / 8,190 (deletion) and 8,193 / 8,196 (insertion) & Mutation functions behave as specified; a null substitution yields $\Delta=0$ and confidence 1.0. \\
 \hline
@@ -380,7 +385,7 @@ Live ClinVar integration & 300 records; 280 analysable & Coordinate forwarded is
 \vspace{8pt}
 The verification confirmed that the data, the mutation functions and the live ClinVar integration behave as designed, and it located specific places where the deployed pipeline differs from the conditions of its calibration. The calibration data reproduce the published composition of the assay, all 500 reference bases agree with the reference sequence, and the mutation functions produce sequences of the expected length for every variant type.
 
-The same evaluation identified eight improvements. The request carries no reference allele and so cannot detect a coordinate in the wrong assembly; the deployed window is one base longer than the calibration window; the browser forwards the GRCh38 position whatever assembly is selected; the two validators disagree on 6 of 55 cases and both mishandle 7 more, six of them malformed assembly or chromosome values that are accepted; the reference window is re-scored on every request; a null substitution receives the maximum confidence; and the threshold constants have no archived run artefact. Each has a specific repair, and carrying the reference allele in the request closes most of the others.
+The same evaluation identified eight improvements. The request carries no reference allele and so cannot detect a coordinate in the wrong assembly; the deployed window is one base longer than the calibration window; the threshold was calibrated on GRCh37 while the service answers for GRCh38; the browser forwards the GRCh38 position whatever assembly is selected; the two validators disagreed on 6 of 55 cases and both mishandled 7 more; the reference window is re-scored on every request; a null substitution receives the maximum confidence; and the threshold constants have no archived run artefact. The request-validation defect has been repaired and re-checked, and both validators now conform on all 55 cases. The other seven are specific repairs that remain to be made, and carrying the reference allele in the request closes most of them.
 \sectend{6.1}
 
 \vspace{8pt}
@@ -395,13 +400,13 @@ Table 6.4: Objectives and the Results that Address Them\par\vspace{4pt}
 \hline
 Objective & Result in this chapter & Status and limits \\
 \hline
-1. Deploy zero-shot scoring as a secure service & Sign-in with a cookie token checked again on the GPU tier (Section 6.1.1); scoring of four mutation types with the expected sequence lengths (Fig.~6.8); two forward passes per request (Fig.~6.14); request validators at both tiers tested on 55 cases, 43 and 47 conforming (Tables~6.2 and 6.3, Fig.~6.12). & Met for deployment, authentication and the four mutation types. Latency and throughput were not measured; indel predictions are provisional. \\
+1. Deploy zero-shot scoring as a secure service & Sign-in with a cookie token checked again on the GPU tier (Section 6.1.1); scoring of four mutation types with the expected sequence lengths (Fig.~6.8); two forward passes per request (Fig.~6.14); request validators at both tiers tested on 55 cases, 43 and 47 conforming before the repair and 55 and 55 after it (Tables~6.2 and 6.3, Fig.~6.12). & Met for deployment, authentication and the four mutation types. Latency and throughput were not measured; indel predictions are provisional. \\
 \hline
 2. Calibrate and report the decision & Calibration data reproduced (Figs.~6.2, 6.3, 6.13); Youden threshold $\tau=-9.18\times10^{-4}$ from 500 variants, AUROC about 0.73; decision rule and confidence function (Fig.~6.9); label, confidence and provisional flag returned. & Met for \textit{BRCA1} substitutions. The threshold has no held-out split and the confidence is a heuristic, not a probability. \\
 \hline
 3. Genome browser with ClinVar comparison & Gene search, chromosome browser, variant entry, known ClinVar variants, sequence viewer and gene information (Figs.~6.15 to 6.21); live ClinVar query of 300 records, 280 analysable (Fig.~6.11). & Met. A snapshot of a prediction beside its ClinVar class is not shown because the GPU endpoint was not connected. \\
 \hline
-4. Evaluate and verify the pipeline reproducibly & Five predictors compared on the same rows (Table~6.1, Figs.~6.4 to 6.6); window, assembly offset and validators checked (Figs.~6.7, 6.10, 6.12, Tables~6.2 and 6.3); output stated as research evidence. The analysis scripts were re-run in a clean environment and regenerated identical output files. & Met. Eight defects were found and are listed as improvements; they are not yet repaired. \\
+4. Evaluate and verify the pipeline reproducibly & Five predictors compared on the same rows (Table~6.1, Figs.~6.4 to 6.6); window, assembly offset and validators checked (Figs.~6.7, 6.10, 6.12, Tables~6.2 and 6.3); output stated as research evidence. The analysis scripts were re-run in a clean environment and regenerated identical output files. & Met. Eight defects were found. The request-validation defect has been repaired and re-checked on all 55 cases; the other seven are listed as improvements and are not yet repaired. \\
 \hline
 \end{tabular}
 \endgroup
