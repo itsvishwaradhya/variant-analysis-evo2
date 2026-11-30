@@ -1,6 +1,6 @@
 %% ---------- helpers for the result figures ----------
 \newcommand{\uibox}[2]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{gray!55}{white}{\includegraphics[width=#1\linewidth]{#2}}}}
-\newcommand{\resfig}[3]{\begin{figure}[!tb]\centering{\renewcommand{\baselinestretch}{1}\selectfont #3}\par\vspace{0pt}\label{fig:#1}\figcap{#1}{#2}\end{figure}}
+\newcommand{\resfig}[3]{\begin{figure}[!htb]\centering{\renewcommand{\baselinestretch}{1}\selectfont #3}\par\vspace{0pt}\label{fig:#1}\figcap{#1}{#2}\end{figure}}
 \pgfplotsset{resax/.style={width=0.84\linewidth,height=8.2cm,grid=major,grid style={gray!25},
   tick label style={font=\small},label style={font=\small},legend style={font=\small},
   every axis plot/.append style={line width=1.1pt}}}
