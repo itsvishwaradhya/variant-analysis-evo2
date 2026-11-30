@@ -406,7 +406,7 @@ In summary, every objective is addressed by at least one result, and all four we
 \sectend{6.2}
 
 \vspace{6pt}
-\sect{6.3}{SYNOPSIS}
+\sect{6.3}{SUMMARY}
 The results confirm that Evo2Serve achieves its core objectives (Table~6.3) of making a genomic language model usable from a browser, scoring four mutation types, protecting the GPU with token authentication, and presenting each prediction beside the curated ClinVar classification. Every module of the verification suite executed as specified: the calibration data were reproduced, five reference predictors were evaluated on the same rows, the window and assembly handling were measured, and two request validators were compared on a generated matrix.
 
 On the 500 \textit{BRCA1} calibration variants, the zero-shot Evo~2-7B run reached an AUROC of approximately 0.73. On the same rows Align-GVGD reached 0.878, CADD 0.791, phyloP 0.777, PolyPhen-2 0.683 and SIFT 0.656, with bootstrap intervals of about $\pm$0.03 to $\pm$0.07. Evo~2 is therefore clearly above chance, SIFT, PolyPhen-2 and population frequency, and below the alignment-based predictors on this slice. Because the slice is localised to one tenth of the assayed interval and changes its class mix by a factor of 2.3 along the gene, the figure is a statement about this slice and not about the model on the whole gene, where the published AUROC is 0.9037.
