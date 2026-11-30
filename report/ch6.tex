@@ -119,6 +119,7 @@ In the rapidly evolving field of genomic artificial intelligence, Evo2Serve repr
 \end{axis}
 \end{tikzpicture}}
 \vspace{-4pt}
+\begin{samepage}
 \begin{center}
 \footnotesize\renewcommand{\baselinestretch}{1}\selectfont
 \label{tab:6.2}
@@ -136,6 +137,7 @@ gnomAD allele frequency & 500 & 0.530 & 0.506--0.553 & 0.960 / 0.100 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\end{samepage}
 
 \hh{6.1.7 Context Window: Deployed Endpoint versus Calibration Routine:}
 \begin{itemize}
@@ -273,6 +275,7 @@ gnomAD allele frequency & 500 & 0.530 & 0.506--0.553 & 0.960 / 0.100 \\
 \item \textbf{Test Matrix:} A generated matrix of 55 request cases covers every discriminating field, both boundaries of every numeric constraint, the 500-base limit, whitespace handling and twelve malformed assembly and chromosome values. The expected verdict of each case comes from the request schema, not from either implementation.
 \item \textbf{Outcome:} The Pydantic model of the GPU tier conforms on 43 cases and the Zod schema of the web tier on 47; both conform on 42. The two layers disagree on 6 cases, in all of which the web tier rejects the request before it reaches the GPU.
 \item \textbf{Shared Defects:} Seven cases are handled wrongly by both layers. In six of them, assembly or chromosome values containing a semicolon, newline, slash or space are accepted although they should be rejected; the semicolon is the consequential one, because the backend places these values in a UCSC query string whose parameters are separated by semicolons. In the seventh, an alternate base with surrounding whitespace is rejected by both although the specification expects it to be accepted.
+\item \textbf{Full Comparison:} Table~6.2 lists every one of the 55 cases with its expected verdict and the verdict of each layer, and marks the verdicts that differ from the expected one.
 \end{itemize}
 \resfig{6.12}{Conformance of the Two Request Validators}{%
 \begin{tikzpicture}
@@ -282,6 +285,8 @@ gnomAD allele frequency & 500 & 0.530 & 0.506--0.553 & 0.960 / 0.100 \\
 \addplot[fill=teal!60] coordinates {(Both conform,42) (Pydantic wrong\\Zod right,5) (Zod wrong\\Pydantic right,1) (Both wrong,7)};
 \end{axis}
 \end{tikzpicture}}
+
+\input{table55}
 
 \hh{6.1.13 Class Balance of the Calibration Set along the Gene:}
 \begin{itemize}
@@ -347,7 +352,7 @@ gnomAD allele frequency & 500 & 0.530 & 0.506--0.553 & 0.960 / 0.100 \\
 
 \vspace{8pt}
 \begin{table}[!t]\centering\label{tab:6.1}
-Table 6.2: Test Results and Observations\par\vspace{4pt}
+Table 6.3: Test Results and Observations\par\vspace{4pt}
 \begingroup\fontsize{11}{13}\selectfont\renewcommand{\baselinestretch}{1.08}\selectfont
 \renewcommand{\arraystretch}{1.45}
 \noindent\begin{tabular}{|p{92pt}|p{104pt}|p{236pt}|}
@@ -380,23 +385,23 @@ The same evaluation identified eight improvements. The request carries no refere
 
 \vspace{8pt}
 \sect{6.2}{ACHIEVEMENT OF OBJECTIVES}
-The four objectives of Section~1.3 are compared below with the results of this chapter. Table~6.3 names the evidence for each objective and states whether it was met, together with the limits that remain.
+The four objectives of Section~1.3 are compared below with the results of this chapter. Table~6.4 names the evidence for each objective and states whether it was met, together with the limits that remain.
 
 \begin{table}[!t]\centering\label{tab:6.3}
-Table 6.3: Objectives and the Results that Address Them\par\vspace{4pt}
+Table 6.4: Objectives and the Results that Address Them\par\vspace{4pt}
 \begingroup\fontsize{10.5}{12.5}\selectfont\renewcommand{\baselinestretch}{1.05}\selectfont
 \renewcommand{\arraystretch}{1.4}
 \noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{74pt}|>{\raggedright\arraybackslash}p{228pt}|>{\raggedright\arraybackslash}p{128pt}|}
 \hline
 Objective & Result in this chapter & Status and limits \\
 \hline
-1. Deploy zero-shot scoring as a secure service & Sign-in with a cookie token checked again on the GPU tier (Section 6.1.1); scoring of four mutation types with the expected sequence lengths (Fig.~6.8); two forward passes per request (Fig.~6.14); request validators at both tiers tested on 55 cases, 43 and 47 conforming (Table~6.2, Fig.~6.12). & Met for deployment, authentication and the four mutation types. Latency and throughput were not measured; indel predictions are provisional. \\
+1. Deploy zero-shot scoring as a secure service & Sign-in with a cookie token checked again on the GPU tier (Section 6.1.1); scoring of four mutation types with the expected sequence lengths (Fig.~6.8); two forward passes per request (Fig.~6.14); request validators at both tiers tested on 55 cases, 43 and 47 conforming (Tables~6.2 and 6.3, Fig.~6.12). & Met for deployment, authentication and the four mutation types. Latency and throughput were not measured; indel predictions are provisional. \\
 \hline
 2. Calibrate and report the decision & Calibration data reproduced (Figs.~6.2, 6.3, 6.13); Youden threshold $\tau=-9.18\times10^{-4}$ from 500 variants, AUROC about 0.73; decision rule and confidence function (Fig.~6.9); label, confidence and provisional flag returned. & Met for \textit{BRCA1} substitutions. The threshold has no held-out split and the confidence is a heuristic, not a probability. \\
 \hline
 3. Genome browser with ClinVar comparison & Gene search, chromosome browser, variant entry, known ClinVar variants, sequence viewer and gene information (Figs.~6.15 to 6.21); live ClinVar query of 300 records, 280 analysable (Fig.~6.11). & Met. A snapshot of a prediction beside its ClinVar class is not shown because the GPU endpoint was not connected. \\
 \hline
-4. Evaluate and verify the pipeline reproducibly & Five predictors compared on the same rows (Table~6.1, Figs.~6.4 to 6.6); window, assembly offset and validators checked (Figs.~6.7, 6.10, 6.12, Table~6.2); output stated as research evidence. The analysis scripts were re-run in a clean environment and regenerated identical output files. & Met. Eight defects were found and are listed as improvements; they are not yet repaired. \\
+4. Evaluate and verify the pipeline reproducibly & Five predictors compared on the same rows (Table~6.1, Figs.~6.4 to 6.6); window, assembly offset and validators checked (Figs.~6.7, 6.10, 6.12, Tables~6.2 and 6.3); output stated as research evidence. The analysis scripts were re-run in a clean environment and regenerated identical output files. & Met. Eight defects were found and are listed as improvements; they are not yet repaired. \\
 \hline
 \end{tabular}
 \endgroup
@@ -407,7 +412,7 @@ In summary, every objective is addressed by at least one result, and all four we
 
 \vspace{6pt}
 \sect{6.3}{SUMMARY}
-The results confirm that Evo2Serve achieves its core objectives (Table~6.3) of making a genomic language model usable from a browser, scoring four mutation types, protecting the GPU with token authentication, and presenting each prediction beside the curated ClinVar classification. Every module of the verification suite executed as specified: the calibration data were reproduced, five reference predictors were evaluated on the same rows, the window and assembly handling were measured, and two request validators were compared on a generated matrix.
+The results confirm that Evo2Serve achieves its core objectives (Table~6.4) of making a genomic language model usable from a browser, scoring four mutation types, protecting the GPU with token authentication, and presenting each prediction beside the curated ClinVar classification. Every module of the verification suite executed as specified: the calibration data were reproduced, five reference predictors were evaluated on the same rows, the window and assembly handling were measured, and two request validators were compared on a generated matrix.
 
 On the 500 \textit{BRCA1} calibration variants, the zero-shot Evo~2-7B run reached an AUROC of approximately 0.73. On the same rows Align-GVGD reached 0.878, CADD 0.791, phyloP 0.777, PolyPhen-2 0.683 and SIFT 0.656, with bootstrap intervals of about $\pm$0.03 to $\pm$0.07. Evo~2 is therefore clearly above chance, SIFT, PolyPhen-2 and population frequency, and below the alignment-based predictors on this slice. Because the slice is localised to one tenth of the assayed interval and changes its class mix by a factor of 2.3 along the gene, the figure is a statement about this slice and not about the model on the whole gene, where the published AUROC is 0.9037.
 

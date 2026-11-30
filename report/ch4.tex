@@ -142,6 +142,8 @@ Once the route accepts the request, it forwards the JSON payload to the Modal en
 The structured result is returned to the Next.js route, which forwards it unchanged to the browser. The client-side components then update the interface: the variant analysis panel shows the label and the confidence bar, and the comparison modal places the prediction next to the ClinVar classification and states whether the two agree.
 
 \sect{4.4}{CLASS DIAGRAM}
+The class diagram in Figure~4.5 shows the main classes and modules of Evo2Serve, what each one stores and what it can do, and how they are connected. It covers both sides of the system. On the web side, HomePage, GeneViewer, KnownVariants, VariantAnalysis and VariantComparisonModal make up the screens, GenomeApi calls the public services, and AuthLib and User handle sign-in. On the model side, AnalyzeRoute passes a request to the GPU tier, where VariantRequest checks it, Evo2Model runs the scoring and ScoringFunctions turns the score into a label; CalibrationJob supplies the thresholds. Each class is described one by one after the figure.
+
 \vspace{-2pt}
 \begin{sidewaysfigure}[p]\centering\setlength{\diagH}{0.66\portw}\diagClass\par\vspace{-2pt}\label{fig:4.5}\figcap{4.5}{Class Diagram of Evo2Serve}\end{sidewaysfigure}
 \sectend{4.4a}
