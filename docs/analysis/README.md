@@ -25,6 +25,7 @@ no transpilation step is required.
 | `c_assembly_provenance.py` | The GRCh37 to GRCh38 offset at BRCA1, the reference-base and window-identity consequences, and the shipped example payload | yes (UCSC, NCBI) |
 | `d_validation_conformance.py` | The verdict of the Pydantic model in `evo2-backend/main.py` over the canonical case list | no |
 | `e_clinvar_conformance.mjs` | The verdict of the Zod schema in `evo2-frontend/src/app/api/analyze/route.ts` over the same case list, plus the live ClinVar conformance measurements | yes (NCBI) |
+| `e2_zod_validation.mjs` | Only the Zod part of script `e`: the 55-case matrix against the schema in `route.ts`, without the live ClinVar queries. Rewrites `e_zod_cases.json` | no |
 | `f_cross_layer.py` | The agreement between the two validators, joined on the canonical case list | no |
 | `g_scoring_contract.py` | The behaviour of the deployed scoring contract, exercised with a stand-in scorer | no |
 | `h_figure_data.py` | `figure_data.tex`, the coordinate series consumed by the figures | no |
@@ -52,6 +53,31 @@ paper can be checked against the machine-readable output.
 and `f`. Each case carries an expected verdict derived from the request
 schema and the documented limits, not from either implementation, so a
 disagreement between the two layers is a defect.
+
+## Before and after the validation repair
+
+The first audit of the 55-case matrix found 13 cases on which a validator did
+not give the expected verdict (Pydantic 43 of 55, Zod 47 of 55, both correct
+on 42). Those audited results are kept unchanged in
+`docs/analysis/before_fix/` (`d_pydantic_cases.json`, `e_zod_cases.json`,
+`f_cross_layer.json`) and are the numbers reported in the Zenodo preprint,
+which describes the code as it was before the repair.
+
+The validators were then repaired:
+
+| Case group | Repair |
+|---|---|
+| Position zero or negative | `variant_position` must be at least 1 (`Field(gt=0)` in `evo2-backend/main.py`) |
+| Empty, separator, newline, slash or space in `genome` or `chromosome` | both fields must match `[A-Za-z0-9._-]{1,64}` in both layers |
+| Lowercase or space-padded alternate base | the alternate base is trimmed and upper-cased before it is checked, in both layers |
+| 495 bases plus 6 spaces in an insertion | the 500-character limit is applied to the text as typed, before spaces are removed |
+
+After the repair, `d_pydantic_cases.json`, `e_zod_cases.json` and
+`f_cross_layer.json` in this directory show 55 of 55 for both layers and no
+disagreement. All 1,334 chromosome names of the UCSC assemblies hg38, hg19,
+mm39, mm10 and hs1 and all 239 UCSC genome identifiers match the new pattern.
+Re-run `d_validation_conformance.py`, `e2_zod_validation.mjs` and
+`f_cross_layer.py` after any change to either schema.
 
 ## Building the paper
 

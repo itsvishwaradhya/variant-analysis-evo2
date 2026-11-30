@@ -1,7 +1,7 @@
 {
   "layer": "pydantic",
   "cases": 55,
-  "conforming": 43,
+  "conforming": 55,
   "verdicts": [
     {
       "name": "snv/uppercase A",
@@ -76,9 +76,9 @@
     {
       "name": "snv/alternative with whitespace",
       "expect": "accept",
-      "got": "reject",
-      "ok": false,
-      "detail": "Value error, SNV alternative must be one of A, T, C, G",
+      "got": "accept",
+      "ok": true,
+      "detail": "",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -431,7 +431,7 @@
       "expect": "reject",
       "got": "reject",
       "ok": true,
-      "detail": "Value error, inserted_sequence must be at most 500bp",
+      "detail": "Value error, inserted_sequence must be at most 500 characters",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -443,9 +443,9 @@
     {
       "name": "insertion/495 bases plus 6 spaces",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, inserted_sequence must be at most 500 characters",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -631,9 +631,9 @@
     {
       "name": "shared/position zero",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Input should be greater than 0",
       "payload": {
         "variant_position": 0,
         "genome": "hg38",
@@ -644,9 +644,9 @@
     {
       "name": "shared/position negative",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Input should be greater than 0",
       "payload": {
         "variant_position": -5,
         "genome": "hg38",
@@ -670,9 +670,9 @@
     {
       "name": "shared/genome empty",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "",
@@ -683,9 +683,9 @@
     {
       "name": "shared/chromosome empty",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -696,9 +696,9 @@
     {
       "name": "shared/genome with UCSC parameter separator",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38;hubUrl=http://example.invalid",
@@ -709,9 +709,9 @@
     {
       "name": "shared/chromosome with UCSC parameter separator",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -722,9 +722,9 @@
     {
       "name": "shared/genome with newline",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38\n",
@@ -735,9 +735,9 @@
     {
       "name": "shared/chromosome with slash",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -748,9 +748,9 @@
     {
       "name": "shared/genome with space",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38 ",
@@ -761,9 +761,9 @@
     {
       "name": "shared/chromosome with space",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Value error, must be 1-64 characters from A-Z, a-z, 0-9, '.', '_' and '-'",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",

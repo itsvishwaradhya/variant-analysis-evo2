@@ -1,7 +1,7 @@
 {
   "layer": "zod",
   "cases": 55,
-  "conforming": 47,
+  "conforming": 55,
   "verdicts": [
     {
       "name": "snv/uppercase A",
@@ -62,9 +62,9 @@
     {
       "name": "snv/lowercase g",
       "expect": "accept",
-      "got": "reject",
-      "ok": false,
-      "detail": "alternative must be one of A, T, C, G",
+      "got": "accept",
+      "ok": true,
+      "detail": "",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -76,9 +76,9 @@
     {
       "name": "snv/alternative with whitespace",
       "expect": "accept",
-      "got": "reject",
-      "ok": false,
-      "detail": "alternative must be one of A, T, C, G",
+      "got": "accept",
+      "ok": true,
+      "detail": "",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -672,7 +672,7 @@
       "expect": "reject",
       "got": "reject",
       "ok": true,
-      "detail": "String must contain at least 1 character(s)",
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "",
@@ -685,7 +685,7 @@
       "expect": "reject",
       "got": "reject",
       "ok": true,
-      "detail": "String must contain at least 1 character(s)",
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -696,9 +696,9 @@
     {
       "name": "shared/genome with UCSC parameter separator",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38;hubUrl=http://example.invalid",
@@ -709,9 +709,9 @@
     {
       "name": "shared/chromosome with UCSC parameter separator",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -722,9 +722,9 @@
     {
       "name": "shared/genome with newline",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38\n",
@@ -735,9 +735,9 @@
     {
       "name": "shared/chromosome with slash",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",
@@ -748,9 +748,9 @@
     {
       "name": "shared/genome with space",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38 ",
@@ -761,9 +761,9 @@
     {
       "name": "shared/chromosome with space",
       "expect": "reject",
-      "got": "accept",
-      "ok": false,
-      "detail": "",
+      "got": "reject",
+      "ok": true,
+      "detail": "Invalid",
       "payload": {
         "variant_position": 43119628,
         "genome": "hg38",

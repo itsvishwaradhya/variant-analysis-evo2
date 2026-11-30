@@ -11,15 +11,18 @@ const schema = z
       .enum(["snv", "deletion", "insertion", "delins"])
       .optional()
       .default("snv"),
-    alternative: z.string().optional(),
+    alternative: z
+      .string()
+      .transform((value) => value.trim().toUpperCase())
+      .optional(),
     deletion_length: z.number().int().min(1).max(500).optional(),
     inserted_sequence: z
       .string()
       .regex(/^[ATGCatgc\s]+$/)
       .max(500)
       .optional(),
-    genome: z.string().min(1),
-    chromosome: z.string().min(1),
+    genome: z.string().regex(/^[A-Za-z0-9._-]{1,64}$/),
+    chromosome: z.string().regex(/^[A-Za-z0-9._-]{1,64}$/),
   })
   .superRefine((val, ctx) => {
     const fail = (message: string, path: (string | number)[]) =>
