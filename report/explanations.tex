@@ -1,6 +1,7 @@
 %% One explanation per figure; printed under the caption by \figcap.
 \newcommand{\expldef}[2]{\expandafter\gdef\csname exp@#1\endcsname{#2}}
-\newcommand{\figexpl}[1]{\ifcsname exp@#1\endcsname\par\vspace{3pt}\begin{minipage}{\linewidth}\renewcommand{\baselinestretch}{1}\fontsize{10.5}{12.8}\selectfont\noindent\textbf{Explanation:} \csname exp@#1\endcsname\par\end{minipage}\par\vspace{2pt}\fi}
+\newcommand{\figexpl}[1]{\ifcsname exp@#1\endcsname\par\vspace{4pt}\begin{minipage}{\linewidth}\normalsize\noindent\textbf{Explanation:} \csname exp@#1\endcsname\par\end{minipage}\par\vspace{2pt}\fi}
+\newcommand{\figexplnext}[1]{\begin{figure}[!t]\normalsize\noindent\textbf{Explanation of Figure~#1:} \csname exp@#1\endcsname\end{figure}}
 
 \expldef{4.1}{The figure arranges Evo2Serve into five layers from left to right: data sources, web application, GPU inference, decision and presentation. The arrows between the layers show the direction of a request, and the boxes inside each layer name the components that take part. The row along the bottom is the offline path that calibrates the threshold and verifies the pipeline; it does not run when a user makes a request.}
 \expldef{4.2}{The circle is the whole Evo2Serve system and each rectangle is an external party. Every arrow is labelled with the data it carries. The user sends credentials, an assembly, a gene and a mutation, and receives the sequence, the variants and the label with its confidence. UCSC supplies reference sequence, NCBI supplies gene details and ClinVar records, the Modal GPU platform receives a JSON request with a bearer token and returns $\Delta$, the label and the confidence, and MongoDB stores and returns the user accounts.}
