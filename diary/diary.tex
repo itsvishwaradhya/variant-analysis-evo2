@@ -11,6 +11,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{array}
+\usepackage{ragged2e}
 \usepackage{longtable}
 \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
 \usepackage{tikz}
@@ -25,7 +26,7 @@
 
 %% one weekly entry = one table row (as tall as its content)
 %% #1 date, #2 hours, #3 summary, #4 links, #5 learnings, #6 risk, #7 skill
-\newcommand{\entry}[7]{{\raggedright #1} & #3 & #2 & {\raggedright #4} & #5 & #6 & {\hyphenpenalty=50\raggedright #7}}
+\newcommand{\entry}[7]{{\raggedright #1} & {\hyphenpenalty=100\RaggedRight #3} & #2 & {\raggedright #4} & {\hyphenpenalty=100\RaggedRight #5} & {\hyphenpenalty=100\RaggedRight #6} & {\hyphenpenalty=50\RaggedRight #7}}
 
 \begin{document}
 
