@@ -60,7 +60,7 @@ add(("07", "Sep", "2026"), 4,
     "A threshold fitted on a small slice of the data can be over-fitted. Action: we recorded that only 500 rows were used and planned a wider evaluation for later.",
     "ROC Analysis, FastAPI, scikit-learn, Biopython")
 
-add(("14", "Sep", "2026"), 4,
+add(("15", "Sep", "2026"), 4,
     "We added user authentication so that the GPU cannot be used anonymously. In the Next.js application we created the routes \\texttt{/api/auth/signup}, \\texttt{/api/auth/login}, \\texttt{/api/auth/logout} and \\texttt{/api/auth/me}, a Mongoose \\texttt{User} model, password hashing with bcryptjs (10 rounds) and a \\texttt{lib/auth.ts} module that signs and verifies HS256 tokens with the jose library; the token is kept in an HTTP-only cookie valid for seven days. We built the sign-in and create-account page and a \\texttt{useAuth} hook, and the known-variants table now shows Sign in to analyze to visitors. On the backend, \\texttt{verify\\_jwt\\_token} checks the bearer token with PyJWT before any computation, using a secret read from the environment.",
     ["https://pyjwt.readthedocs.io/", "https://mongoosejs.com/", "https://github.com/panva/jose"],
     "We learned that passwords must never be stored in plain text, that a signed token is only as strong as its secret, and that the server must check the token again even when the browser hides a button.",
@@ -102,7 +102,7 @@ add(("19", "Oct", "2026"), 4,
     "Reporting numbers that cannot be reproduced would weaken the work. Action: every script writes a machine-readable result and the statements in the paper refer to those files.",
     "Evaluation, Statistics, Technical Writing")
 
-add(("26", "Oct", "2026"), 4,
+add(("27", "Oct", "2026"), 4,
     "We polished and documented the application. We refined the layout, colours and login page with Tailwind CSS and shadcn/ui, checked the interface at several screen widths and re-ran the complete flow after the changes. The README lists the set-up steps (clone with submodules, install the backend packages, \\texttt{modal setup}, \\texttt{modal run}, \\texttt{modal deploy}, \\texttt{npm i} and \\texttt{npm run dev}), and the analysis folder has its own README that describes each script and how to run it. We reviewed the findings of the verification and listed the improvements they suggest: carry the reference allele in the request, use one window rule, cache the reference score, use one shared validation schema and recalibrate the threshold on the full dataset.",
     ["https://tailwindcss.com/", "https://nextjs.org/docs"],
     "We learned that clear set-up instructions and a written list of limitations are part of the deliverable, and that a user interface is easier to maintain when its styles come from shared tokens.",
