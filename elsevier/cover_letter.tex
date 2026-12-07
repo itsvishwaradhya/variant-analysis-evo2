@@ -1,0 +1,36 @@
+%% Cover letter for the Elsevier submission. Build: pdflatex cover_letter.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\begin{document}
+\textbf{Department of Artificial Intelligence and Data Science}\\
+Don Bosco Institute of Technology, Kumbalagodu, Mysore Road, Bengaluru 560074, India
+
+[Date]
+
+The Editor-in-Chief\\\relax
+[Journal name]\\
+Elsevier
+
+\textbf{Submission of the manuscript ``Evo2Serve: A Web-Deployed Genomic Language Model Service for Zero-Shot Variant Scoring and a Verification Study of Its Scoring Pipeline''}
+
+Dear Editor,
+
+We submit the above manuscript for consideration as an original research article in [Journal name].
+
+Large genomic language models such as Evo~2 can score the effect of a DNA change without task-specific training, but they are released as research code that needs a data-centre GPU. The manuscript describes Evo2Serve, a browser-based service that runs Evo~2-7B on a serverless GPU behind an authenticated, doubly validated request path, scores substitutions, deletions, insertions and deletion--insertions, and shows each result beside the ClinVar classification. Its main contribution is a verification of the software contract around the model. We show that the calibration slice covers only about a tenth of the assayed \emph{BRCA1} interval, that the deployed context window differs by one base from the calibration window, that the GRCh37 and GRCh38 assemblies differ by a constant 1,847,983 bases at \emph{BRCA1} while the request carries no reference allele, and that two request validators failed 13 of 55 test cases. We repaired the validators and re-ran the same cases, on which both now pass. All results are reproducible from scripts in a public repository without a GPU, and we state clearly what was not measured (model accuracy of the deployed service, latency and throughput).
+
+\textbf{Related publication.} An earlier version of this work is available as a preprint on Zenodo (\url{https://doi.org/10.5281/zenodo.24568259}). The submitted manuscript updates it with the validator repair and the re-run results. It has not been published, and is not under consideration, in any journal or conference.
+
+\textbf{Declarations.} All authors have approved the manuscript and agree to its submission. The authors declare no competing interests. The manuscript contains a declaration of the use of generative AI and AI-assisted technologies, as required by the journal policy.
+
+Thank you for considering our work.
+
+Sincerely,
+
+[Name of the corresponding author], on behalf of all authors\\\relax
+[Affiliation, e-mail address and ORCID of the corresponding author]
+\end{document}
